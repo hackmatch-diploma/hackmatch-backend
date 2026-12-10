@@ -1,166 +1,165 @@
 # HackMatch backend
 
-Express and TypeScript HTTP skeleton for [DEMO-33](https://hackmatch.youtrack.cloud/issue/DEMO-33/Initialize-backend-skeleton).
-Shared requirements and architecture live in [Hackmatch](https://github.com/hackmatch-diploma/Hackmatch).
-Backend responsibility: Ilnur Saipiyev ([tatarpower69](https://github.com/tatarpower69)).
+Node.js / Express / TypeScript REST API with PostgreSQL and explainable team formation.
+Backend owner: [Ilnur Saipiyev](https://github.com/tatarpower69).
+[Shared requirements and prototype](https://github.com/hackmatch-diploma/Hackmatch).
 
-This version provides a health endpoint, environment validation, frontend CORS configuration and JSON errors.
-Database integration, authentication and business APIs belong to subsequent tasks. PostgreSQL and Docker are not needed for this version.
+## Implemented scope
+
+- Participant registration, login, current user and persistent skill profiles.
+- Server-side participant/organizer/judge access with event ownership and judge assignment checks.
+- Event creation/editing/listing and event registration.
+- Draft/ready teams, invitations, accept/decline and transactional manual moves.
+- Rule-based and weighted matching, stored proposals, apply/discard and stale-state protection.
+- Deadline-protected project links, judging rubrics, judge assignments, evaluations and leaderboard.
+- SQL migrations, operator role command, synthetic seed, API examples, Postman and benchmark.
+
+The implementation contract is a review draft: [API and business rules](docs/API.md).
+Team agreement, independent review, shared Postman access, frontend integration and human usability testing remain external acceptance steps. Working API code alone does not complete those steps.
 
 ## Requirements
 
-Verified on Windows with **Node.js 24.20.0** and **npm 11.19.0**. Use the Node 24 LTS line compatible with the `engines` field.
-The exact tested Node version is also recorded in `.nvmrc`. These versions are implementation choices; the project proposal specifies the technology stack without pinning versions.
+Tested locally: Windows, Node **24.20.0**, npm **11.19.0**, PostgreSQL **17.12**.
+Node 24 is recorded in .nvmrc. Exact package versions and integrity are in package-lock.json.
+PostgreSQL is the application's persistent store. The development test helper starts a real PostgreSQL server, not an in-memory substitute.
 
-Install Node from [nodejs.org](https://nodejs.org/en/download), then check:
-
-```powershell
-node --version
-npm --version
-```
-
-## Install
-
-Repository URL: `https://github.com/hackmatch-diploma/hackmatch-backend.git`.
-After the task branch has been published:
+## Setup from a new machine
 
 ```powershell
-git clone --branch codex/DEMO-33-backend-skeleton https://github.com/hackmatch-diploma/hackmatch-backend.git
+git clone --branch feature/backend-mvp https://github.com/hackmatch-diploma/hackmatch-backend.git
 cd hackmatch-backend
 npm ci
 Copy-Item .env.example .env
 ```
 
-For the current local-only delivery, open the prepared `hackmatch-backend-demo33` checkout and run the last two commands there.
-The remote repository was empty when work began; cloning the task branch will work only after publication.
-Run all npm commands from the checkout root, where `package.json` is located.
+If using the prepared local checkout, its folder is named hackmatch-backend-demo33. Run npm commands from that folder. Do not overwrite an existing private .env.
+POSIX equivalent of Copy-Item: cp .env.example .env.
 
-On a POSIX shell, use `cp .env.example .env` instead of `Copy-Item`.
-The `.env` file is optional. Existing process environment variables take precedence over `.env`.
+Set private values in .env:
 
-## Configuration
+```dotenv
+PORT=4000
+HOST=127.0.0.1
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:3000
+DATABASE_URL=postgres://hackmatch:YOUR_PRIVATE_PASSWORD@127.0.0.1:5432/hackmatch
+JWT_SECRET=YOUR_PRIVATE_RANDOM_VALUE_AT_LEAST_32_CHARACTERS
+POSTGRES_PASSWORD=YOUR_PRIVATE_PASSWORD
+SEED_PASSWORD=YOUR_PRIVATE_DEMO_PASSWORD
+```
 
-| Variable | Default when absent | Valid values |
-| --- | --- | --- |
-| `PORT` | `4000` | Decimal integer from 1 to 65535; surrounding whitespace is trimmed |
-| `NODE_ENV` | `development` | `development`, `test`, `production` |
-| `CORS_ORIGIN` | `http://localhost:3000` | One canonical HTTP(S) origin, with no credentials, path, query, fragment or trailing slash |
-
-Blank variables are invalid, rather than replaced with defaults.
-Examples of valid origins: `http://localhost:3000`, `https://frontend.example`.
-`http://127.0.0.1:3000` and `http://localhost:3000` are different origins.
-Configuration is checked before opening the HTTP listener. Errors name the invalid fields without echoing their values.
-
-## Run
-
-Development, with restart on source changes:
+Replace placeholders; never commit actual values. Generate a secret locally with:
 
 ```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+For the supplied Docker database, start Docker Desktop, then:
+
+```powershell
+docker compose up -d db
+npm run db:migrate
+npm run db:seed -- 60
 npm run dev
 ```
 
-Compiled application:
+Alternatively provision PostgreSQL 17 normally, create the database/user, set DATABASE_URL, then run the same migration/seed/start commands. Docker is optional.
+Seed is optional for normal use; it requires SEED_PASSWORD of 10–128 characters and is blocked in production. It creates organizer@example.test, judge@example.test, participant001@example.test ... with the private seed password. It adds a demo event and registrations; repeat runs preserve existing teams/submissions/profiles. It does not reset an event's deadlines or delete other data.
+
+To stop the Docker database without deleting its volume: docker compose stop db.
+Do not use docker compose down -v unless you deliberately want to destroy the database.
+
+## Configuration
+
+| Variable | Meaning |
+| --- | --- |
+| PORT | Defaults 4000 when absent; decimal integer 1–65535 |
+| HOST | Defaults 127.0.0.1; supported bind addresses 127.0.0.1,0.0.0.0,::1,:: |
+| NODE_ENV | development/test/production; defaults development |
+| CORS_ORIGIN | One canonical HTTP(S) origin without path/trailing slash; defaults http://localhost:3000 |
+| DATABASE_URL | PostgreSQL connection string; required in production |
+| JWT_SECRET | At least 32 private characters when DATABASE_URL is configured |
+| POSTGRES_PASSWORD | Docker database password |
+| SEED_PASSWORD | Only for explicitly running demo seed; not used for normal account registration |
+
+Existing process variables override .env. Invalid configuration prevents startup.
+With DATABASE_URL absent in development/test, the original DEMO-33 health-only skeleton starts; business APIs are not mounted and readiness returns 503. This mode never pretends that database-backed workflows are ready.
+With DATABASE_URL set, the database must be reachable and migrated before HTTP startup. Failure exits nonzero. Production has no database-free fallback.
+CORS is browser policy, not authorization. localhost and127.0.0.1 are distinct origins; configure the frontend's actual origin.
+
+## Commands
 
 ```powershell
+npm run dev
 npm run build
 npm start
-```
-
-The server listens on **127.0.0.1**, for local development, and prints the chosen URL.
-It does not expose the API on the local network. Stop it with Ctrl+C.
-`NODE_ENV=production` selects the environment; it does not turn this skeleton into a deployed or fully secured product.
-
-In another PowerShell terminal:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:4000/api/health
-curl.exe -i http://127.0.0.1:4000/api/health
-curl.exe -i http://127.0.0.1:4000/missing
-```
-
-Health response: HTTP 200, `Content-Type: application/json`, body:
-
-```json
-{"status":"ok"}
-```
-
-Health confirms that this HTTP application responds. It does not test a database or the rest of HackMatch.
-There is no request body or authentication for this endpoint. Express also supplies its standard HEAD response for this GET route.
-
-## Errors
-
-All errors handled by the application use this shape:
-
-```json
-{"error":{"code":"NOT_FOUND","message":"Route not found"}}
-```
-
-| HTTP | Code | Meaning |
-| --- | --- | --- |
-| 400 | `INVALID_JSON` | Request body contains malformed JSON |
-| 404 | `NOT_FOUND` | Unknown route or unsupported method |
-| 413 | `PAYLOAD_TOO_LARGE` | JSON body exceeds 100 KB |
-| 500 | `INTERNAL_ERROR` | Unexpected server error; response contains no exception details or stack trace |
-
-JSON parsing runs before routing. Consequently malformed JSON receives 400 even on a missing route; valid JSON on a missing route receives 404.
-There is no public diagnostic endpoint that deliberately raises 500. Tests mount the same error handler on a separate test application to verify failures.
-
-## CORS
-
-Only requests whose `Origin` exactly equals `CORS_ORIGIN` receive an `Access-Control-Allow-Origin` header.
-The allowed frontend's preflight receives HTTP 204 and the corresponding CORS headers.
-Other origins receive no `Access-Control-*` headers; their preflight falls through to JSON 404.
-Requests without `Origin`, such as curl or server-to-server requests, work normally without CORS headers.
-CORS controls browser access to a response; it is not authentication and does not prevent direct HTTP requests.
-
-```powershell
-curl.exe -i -H "Origin: http://localhost:3000" http://127.0.0.1:4000/api/health
-curl.exe -i -X OPTIONS -H "Origin: http://localhost:3000" -H "Access-Control-Request-Method: GET" http://127.0.0.1:4000/api/health
-curl.exe -i -H "Origin: https://other.example" http://127.0.0.1:4000/api/health
-```
-
-## Checks
-
-```powershell
 npm test
 npm run typecheck
 npm run check
+npm run db:migrate
+npm run db:seed -- 60
+npm run users:set-role -- organizer@example.test organizer
+npm run benchmark
 ```
 
-`check` performs strict type checking of source and tests, compiles the application, then runs Vitest.
-Supertest tests exercise real Express middleware without a persistent listening server or external services.
-The startup integration tests also spawn the actual entry point on isolated local ports.
-Development and compiled npm scripts are checked separately in the delivery acceptance report.
+Role provisioning is an operator-only local database command after the account exists. Public signup cannot grant organizer/judge. JWTs expire after 2 hours; every protected request reads the current database role. Logout discards the client token; there is no refresh-token/session-revocation store in this version.
 
-## Structure
+For production containers, compile-time tools are absent. Apply migrations as:
 
 ```text
-src/app.ts       Application construction; importing it does not open a port
-src/server.ts    .env loading, validated startup and shutdown
-src/config.ts    Environment parsing and validation
-src/errors.ts    JSON 404 and safe error middleware
-tests/           API, configuration and process-startup tests
+node dist/scripts/migrate.js
 ```
 
-## Troubleshooting
+Then start dist/server.js. The Dockerfile binds0.0.0.0 inside the container; expose only the intended service behind a configured TLS ingress. No cloud hosting credentials or hosting service are configured by this repository.
 
-- **PORT is already in use:** stop your other instance, or choose another `PORT` in `.env`.
-- **Invalid configuration:** correct the field named in the message. Values such as `PORT=abc`, `PORT=0`, blank variables and origins with trailing slashes are rejected.
-- **Node/npm incompatibility:** install the tested versions above and rerun `npm ci`.
-- **PowerShell prevents npm.ps1 execution:** use `npm.cmd` in place of `npm`; changing the machine's execution policy is unnecessary.
-- **Missing dist/server.js:** run `npm run build` before `npm start`.
-- **Browser cannot read the response:** verify the frontend's exact origin and `CORS_ORIGIN`; do not use `*` as a workaround.
+## Verify
+
+```powershell
+curl.exe -i http://127.0.0.1:4000/api/health
+curl.exe -i http://127.0.0.1:4000/api/ready
+```
+
+Health returns 200 and {"status":"ok"}; ready returns 200 and {"status":"ready"} only with a reachable configured database. Unknown routes use JSON 404; unexpected errors use safe JSON 500. JSON input is limited to100 KB.
+
+Tests cover HTTP/configuration/startup, PostgreSQL migrations, auth, ownership, profiles, registration, invitations/concurrent acceptance, matching proposal transactions, deadlines, judging and seed repeatability.
+By default the test helper uses temporary isolated PostgreSQL clusters. On Windows it copies bundled test binaries to an ASCII temporary path because initdb cannot re-execute reliably through a non-ASCII binary path. Temporary clusters are stopped, with files retained under the OS temporary directory for debugging. It does not modify an installed production database.
+Alternatively set TEST_DATABASE_URL to a disposable PostgreSQL instance. Tests create an isolated randomly named schema, then remove only that schema. Never point tests at a production system.
+
+## API and Postman
+
+[Endpoint index, all request/response examples, permission rules and unresolved review decisions](docs/API.md).
+Import postman/HackMatch.postman_collection.json and postman/local.postman_environment.json. Fill private password/token and created resource IDs locally. Exported environment values contain no active secrets. Sharing a local JSON file is not proof that everyone has access to a hosted workspace.
+
+The frontend currently uses Bun/Next.js. Its example API port3001 and VITE_API_BASE_URL need agreement under DEMO-43/47; this backend uses npm and defaults4000. No frontend files are changed here.
+
+## Matching evaluation
+
+npm run benchmark records 270 synthetic runs: 30 seeds,30/60/100 profiles, baseline/weighted/random comparators. Output benchmark-results.json includes the revision, hardware, parameters, times, constraint violations, duplicates, unassigned counts and role/skill measures. Random violations are reported, not removed from results.
+Generator and the default dataset are versioned. [Algorithm definitions](docs/MATCHING.md).
+Synthetic preference scores do not demonstrate better human collaboration. Manual allocation and consented usability trials remain the team's separate evaluation work.
+
+## Structure and integrity
+
+src/app.ts and server.ts separate app construction/startup.
+src/api.ts validates HTTP input, checks event permissions and calls transactional logic.
+src/db.ts and migrations/ implement PostgreSQL access and versioned schema.
+src/matching.ts is the pure matching module; src/dataset.ts is deterministic synthetic data.
+src/scripts/ contains operator, migration, seed and benchmark commands.
+
+All writes to event-scoped team/proposal/judging state serialize on the event row. Database keys prevent duplicate registration/membership and cross-event references. Profile changes also acquire registered-event locks. Raw SQL is parameterized.
+No submitted code is fetched or executed. Repository/demo links are stored only.
+
+## Known boundaries
+
+Business rules in API.md need team confirmation; contract cards43/47 currently duplicate one another. Human acceptance, actual shared-workspace access and independent review are not fabricated. GitHub publication is source delivery, not a running hosted API.
+There is no password recovery, account-email verification, refresh tokens, external invitation email, public results publication or announcement/schedule module. These were not implemented implicitly as extras to the listed backend tickets. Production ingress, backup/restore rehearsal and operational monitoring require the deployment environment.
+The process-wide authentication limiter is a basic development guard (100 requests/minute); use an appropriate ingress/IP limiter for production.
 
 ## Dependencies and licenses
 
-Direct runtime dependencies are Express (MIT), cors (MIT) and dotenv (BSD-2-Clause).
-Direct development dependencies are TypeScript (Apache-2.0), tsx (MIT), Vitest (MIT), Supertest (MIT) and their listed type packages (MIT).
-Versions are pinned in `package.json`, and transitive versions/integrity are fixed in `package-lock.json`.
-Dependency license texts remain with the installed packages. No license for this repository's own code is assigned by this task; the team must choose one separately.
+Runtime packages: Express/cors/pg/zod/jsonwebtoken (MIT), dotenv (BSD-2-Clause). Development packages include TypeScript (Apache-2.0), Vitest/Supertest/tsx/type packages and embedded-postgres (MIT); upstream PostgreSQL binaries carry their bundled notices. Exact direct/transitive versions are in the lockfile. No license for the project's own source is invented by this change.
 
-## Scope and review
+## Review and traceability
 
-DEMO-33 ends at the HTTP skeleton. DEMO-29/30 cover PostgreSQL setup/schema, and other tickets cover auth, roles and business APIs.
-Passing local checks satisfies the technical portion of DEMO-33. Acceptance criterion 11 additionally requires a pull request reviewed by Elkham or Alisher and merged into `main`.
-That external criterion remains pending while this work is local-only.
-The repository's initial base-branch setup must be agreed before publishing the first PR; no direct push to `main` is assumed.
+DEMO-29/30: PostgreSQL and schema;31: auth;32: events;33: HTTP skeleton;34: teams/invitations;41: profiles/registration/RBAC/matching;42: moves/submission/judging/results/seed/docs;44/45: matching proposals.
+Source publication and passing checks do not replace the reviewed pull request and merge required by task acceptance. QA48–53 and contract43/47 remain owned by their recorded assignees.

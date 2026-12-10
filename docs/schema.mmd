@@ -1,0 +1,20 @@
+erDiagram
+  users ||--o| profiles : has
+  users ||--o{ events : organizes
+  events ||--o{ registrations : receives
+  users ||--o{ registrations : registers
+  events ||--o{ teams : contains
+  teams ||--o{ memberships : contains
+  registrations ||--o| memberships : joins
+  teams ||--o{ invitations : offers
+  registrations ||--o{ invitations : receives
+  events ||--o{ proposals : proposes
+  teams ||--o| submissions : submits
+  events ||--o{ rubric_criteria : defines
+  submissions ||--o{ judge_assignments : assigned
+  users ||--o{ judge_assignments : judges
+  judge_assignments ||--o| evaluations : evaluates
+  evaluations ||--o{ scores : contains
+  rubric_criteria ||--o{ scores : measured
+  events ||--o{ audit_log : records
+  users ||--o{ audit_log : acts

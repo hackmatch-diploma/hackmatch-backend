@@ -1,0 +1,1172 @@
+{
+  "version": "synthetic-v1",
+  "seed": 42,
+  "profiles": [
+    {
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000002",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000003",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000004",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000005",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000006",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000007",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000008",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000009",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000010",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 5,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000011",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 3,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000012",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000013",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 3,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000014",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000015",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000016",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000017",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000018",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000019",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000020",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000021",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000022",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000023",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000024",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000025",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000026",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 3,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000027",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000028",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000029",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000030",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000031",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000032",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000033",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000034",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 5,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000035",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 5,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000036",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000037",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000038",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 2,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000039",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000040",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000041",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000042",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000043",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 3,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000044",
+      "skills": [
+        "node",
+        "design"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000045",
+      "skills": [
+        "react",
+        "sql"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000046",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000047",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000048",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000049",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 5,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000050",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000051",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000052",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 5,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000053",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000054",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 6,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000055",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000056",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 0,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000057",
+      "skills": [
+        "react",
+        "testing"
+      ],
+      "experience": 1,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000058",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 4,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000059",
+      "skills": [
+        "react",
+        "design"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "frontend"
+      ],
+      "interests": [
+        "education",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    },
+    {
+      "user_id": "00000000-0000-4000-8000-000000000060",
+      "skills": [
+        "node",
+        "testing"
+      ],
+      "experience": 7,
+      "preferred_roles": [
+        "backend"
+      ],
+      "interests": [
+        "health",
+        "web"
+      ],
+      "availability": [
+        "day-1",
+        "day-2"
+      ],
+      "matching_opt_in": true
+    }
+  ]
+}
