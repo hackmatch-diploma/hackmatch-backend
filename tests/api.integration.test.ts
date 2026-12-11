@@ -51,7 +51,7 @@ afterAll(async () => { await fixture?.close(); });
 describe('PostgreSQL-backed API', () => {
   it('applies migrations twice safely and validates database readiness', async () => {
     await migrate(fixture.db);
-    expect((await fixture.db.query('SELECT version FROM schema_migrations ORDER BY version')).rows).toEqual([{ version: 1 }, { version: 2 }]);
+    expect((await fixture.db.query('SELECT version FROM schema_migrations ORDER BY version')).rows).toEqual([{ version: 1 }, { version: 2 }, { version: 3 }]);
     expect((await fixture.db.query('SELECT count(*) FROM announcements')).rows[0].count).toBe('0');
     await request(app).get('/api/ready').expect(200);
     expect((await fixture.db.query('SELECT version() AS version')).rows[0].version).toMatch(/PostgreSQL/);
@@ -221,6 +221,15 @@ describe('PostgreSQL-backed API', () => {
     await evaluate(otherJudge).expect(200);
     const completed = (await results().expect(200)).body[0];
     expect(completed.score).toBeCloseTo(80); expect(completed.rank).toBe(1);
+    const otherEventId = await event(owner);
+    const foreignCriterion = (await fixture.db.query(
+      'INSERT INTO rubric_criteria(id,event_id,name,max_score,weight) VALUES(gen_random_uuid(),$1,$2,5,1) RETURNING id',
+      [otherEventId, 'Other event score'],
+    )).rows[0].id;
+    await expect(fixture.db.query(
+      'UPDATE scores SET event_id=$2,criterion_id=$3 WHERE submission_id=$1 AND criterion_id=$4',
+      [submissionId, otherEventId, foreignCriterion, rubric[0]!.id],
+    )).rejects.toMatchObject({ code: '23503', constraint: 'scores_evaluation_event_fkey' });
     await submit(a).expect(409);
     await request(app).get('/api/events/' + eventId + '/results').set('Authorization', auth(a)).expect(403);
   });

@@ -24,7 +24,9 @@ Dependencies and limitations are in README.md; request/response contracts and pr
 | Invitations | Same four states. Migration 002 adds creation and direct response timestamps. A cancellation without a recipient response leaves `responded_at` null. |
 | Matching proposals | `proposals.result` corresponds to `matching_proposals.result_json`. The API uses `rule-based` and `weighted`, and checks a fingerprint before applying the proposal. |
 | Submissions | `repository_url` maps to `repo_url`. Unique team ID and an event-scoped foreign key protect the one-submission-per-team relationship. |
-| Rubric, assignments and scores | Assignments and scores use composite keys. The `evaluations` row binds the judge to an assignment and groups the criterion scores. The rubric also stores the maximum score. |
+| Rubric, assignments and scores | Assignments and scores use composite keys. The `evaluations` row binds the judge to an assignment and groups the criterion scores. Migration 003 requires the evaluation and all its scores to share the event. The rubric also stores the maximum score. |
 | Announcements | Migration 002 adds the table and foreign keys. HTTP operations, visibility and publishing rules need a team decision. |
 
 New rows receive database timestamps. Migration 002 leaves historical timestamps null when their true values are unknown. The API uses the existing camelCase convention for metadata in responses.
+
+The API checks deadlines, team capacity and readiness, organizer ownership, judge assignments, and rubric score bounds. A proposed captain can join after accepting an invitation. Multiple proposals can be applied over time to form teams from currently eligible participants.

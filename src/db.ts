@@ -19,7 +19,7 @@ export async function transaction<T>(db: Database, action: (tx: Sql) => Promise<
   }
 }
 
-const migrations = ['001_initial.sql', '002_er_metadata.sql'] as const;
+const migrations = ['001_initial.sql', '002_er_metadata.sql', '003_score_event_scope.sql'] as const;
 export const requiredSchemaVersion = migrations.length;
 
 export async function migrate(db: Database) {
