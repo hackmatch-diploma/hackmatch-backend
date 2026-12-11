@@ -51,7 +51,8 @@ afterAll(async () => { await fixture?.close(); });
 describe('PostgreSQL-backed API', () => {
   it('applies migrations twice safely and validates database readiness', async () => {
     await migrate(fixture.db);
-    expect((await fixture.db.query('SELECT count(*)::int AS count FROM schema_migrations')).rows[0].count).toBe(1);
+    expect((await fixture.db.query('SELECT version FROM schema_migrations ORDER BY version')).rows).toEqual([{ version: 1 }, { version: 2 }]);
+    expect((await fixture.db.query('SELECT count(*) FROM announcements')).rows[0].count).toBe('0');
     await request(app).get('/api/ready').expect(200);
     expect((await fixture.db.query('SELECT version() AS version')).rows[0].version).toMatch(/PostgreSQL/);
   });

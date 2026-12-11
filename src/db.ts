@@ -19,14 +19,21 @@ export async function transaction<T>(db: Database, action: (tx: Sql) => Promise<
   }
 }
 
+const migrations = ['001_initial.sql', '002_er_metadata.sql'] as const;
+export const requiredSchemaVersion = migrations.length;
+
 export async function migrate(db: Database) {
-  const sql = await readFile(new URL('../migrations/001_initial.sql', import.meta.url), 'utf8');
   await transaction(db, async tx => {
     await tx.query('SELECT pg_advisory_xact_lock(481201)');
     await tx.query('CREATE TABLE IF NOT EXISTS schema_migrations (version integer PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
-    if (!(await tx.query('SELECT version FROM schema_migrations WHERE version=1')).rowCount) {
+    const { rows } = await tx.query<{ version: number }>('SELECT version FROM schema_migrations');
+    const applied = new Set(rows.map(row => row.version));
+    for (const [index, filename] of migrations.entries()) {
+      const version = index + 1;
+      if (applied.has(version)) continue;
+      const sql = await readFile(new URL('../migrations/' + filename, import.meta.url), 'utf8');
       await tx.query(sql);
-      await tx.query('INSERT INTO schema_migrations(version) VALUES(1)');
+      await tx.query('INSERT INTO schema_migrations(version) VALUES($1)', [version]);
     }
   });
 }

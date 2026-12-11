@@ -18,3 +18,5 @@ erDiagram
   rubric_criteria ||--o{ scores : measured
   events ||--o{ audit_log : records
   users ||--o{ audit_log : acts
+  events ||--o{ announcements : contains
+  users ||--o{ announcements : authors

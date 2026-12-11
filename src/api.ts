@@ -182,7 +182,7 @@ export function createApi(db: Database, secret: string, now = () => new Date()) 
         await tx.query('INSERT INTO memberships(event_id,user_id,team_id) VALUES($1,$2,$3)', [e.id, req.user!.id, team.id]);
         await tx.query("UPDATE invitations SET status='cancelled' WHERE event_id=$1 AND user_id=$2 AND id<>$3 AND status='pending'", [e.id, req.user!.id, invite.id]);
       }
-      const result = (await tx.query("UPDATE invitations SET status=$2 WHERE id=$1 RETURNING *", [invite.id, b.decision === 'accept' ? 'accepted' : 'declined'])).rows[0];
+      const result = (await tx.query("UPDATE invitations SET status=$2,responded_at=now() WHERE id=$1 RETURNING *", [invite.id, b.decision === 'accept' ? 'accepted' : 'declined'])).rows[0];
       await audit(tx, req, e.id, 'invitation.' + b.decision, { invitationId: invite.id }); return result;
     }));
   });
@@ -205,7 +205,7 @@ export function createApi(db: Database, secret: string, now = () => new Date()) 
       ensure(!(await tx.query('SELECT 1 FROM submissions WHERE team_id IN ($1,$2)', [source.id, target.id])).rowCount, 409, 'SUBMITTED_TEAM', 'Cannot move participants after submission');
       const from = await members(tx, source.id), to = await members(tx, target.id), person = from.find(p => p.user_id === b.userId)!;
       ensure(validTeam(from.filter(p => p.user_id !== b.userId), constraints(e)) && validTeam([...to, person], constraints(e)), 409, 'INVALID_MOVE', 'Move would break source or target team constraints');
-      await tx.query('UPDATE memberships SET team_id=$3 WHERE event_id=$1 AND user_id=$2', [e.id, b.userId, target.id]);
+      await tx.query('UPDATE memberships SET team_id=$3,joined_at=now() WHERE event_id=$1 AND user_id=$2', [e.id, b.userId, target.id]);
       await tx.query("UPDATE teams SET explanation='{}' WHERE id IN ($1,$2)", [source.id, target.id]);
       if (source.captain_id === b.userId) await tx.query('UPDATE teams SET captain_id=$2 WHERE id=$1', [source.id, from.find(p => p.user_id !== b.userId)!.user_id]);
       await audit(tx, req, e.id, 'team.member_moved', b); return { moved: true };

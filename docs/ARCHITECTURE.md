@@ -13,3 +13,18 @@ Dependencies and limitations are in README.md; request/response contracts and pr
 ## Migration operation
 
 `npm run db:migrate` acquires a PostgreSQL advisory transaction lock, creates the migration ledger and applies version001 once. DDL and ledger update share one transaction. Repeat execution is a no-op after successful application. New changes need a new numbered migration and a runner extension, not editing an already deployed001. Automatic destructive rollback is deliberately absent: restore a verified database backup or apply a reviewed forward repair. Never run tests or demo seed against production.
+
+## Team ER diagram reconciliation (DEMO-30)
+
+| Team diagram | Implemented schema and remaining decisions |
+| --- | --- |
+| Users and profiles | User role is a constrained text value. Profile experience is an integer from 0 to 30. The API and matching use a JSONB array of skill names. The separate `profile_skills` table and per-skill level require an agreed scale and API contract. |
+| Events | `owner_id` means `organizer_id`; `starts_at` and `ends_at` carry time zone information. Deadlines determine current availability. A manually managed event status requires agreed states and transition rules. |
+| Registrations, memberships, teams | Registrations and memberships use the composite identity `(event_id, user_id)`, enforcing one of each per event. Migration 002 adds registration and team creation timestamps and a membership join timestamp. |
+| Invitations | Same four states. Migration 002 adds creation and direct response timestamps. A cancellation without a recipient response leaves `responded_at` null. |
+| Matching proposals | `proposals.result` corresponds to `matching_proposals.result_json`. The API uses `rule-based` and `weighted`, and checks a fingerprint before applying the proposal. |
+| Submissions | `repository_url` maps to `repo_url`. Unique team ID and an event-scoped foreign key protect the one-submission-per-team relationship. |
+| Rubric, assignments and scores | Assignments and scores use composite keys. The `evaluations` row binds the judge to an assignment and groups the criterion scores. The rubric also stores the maximum score. |
+| Announcements | Migration 002 adds the table and foreign keys. HTTP operations, visibility and publishing rules need a team decision. |
+
+New rows receive database timestamps. Migration 002 leaves historical timestamps null when their true values are unknown. The API uses the existing camelCase convention for metadata in responses.

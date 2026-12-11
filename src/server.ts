@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import { createApp } from './app.js';
 import { ConfigurationError, loadConfig } from './config.js';
-import { openDatabase } from './db.js';
+import { openDatabase, requiredSchemaVersion } from './db.js';
 
 dotenv.config({ quiet: true });
 
@@ -14,7 +14,7 @@ async function start() {
   const secret = process.env.JWT_SECRET ?? '';
   if (url && secret.length < 32) throw new ConfigurationError(['JWT_SECRET must contain at least 32 characters when DATABASE_URL is set']);
   const db = url ? openDatabase(url) : undefined;
-  try { if (db && !(await db.query('SELECT version FROM schema_migrations WHERE version=1')).rowCount) throw new ConfigurationError(['Run database migrations before starting the API']); }
+  try { if (db && !(await db.query('SELECT version FROM schema_migrations WHERE version=$1', [requiredSchemaVersion])).rowCount) throw new ConfigurationError(['Run database migrations before starting the API']); }
   catch (error) { await db?.end(); throw error; }
   const server = createApp(config, db ? { db, secret } : undefined).listen(config.port, host);
 
