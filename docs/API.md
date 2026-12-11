@@ -6,6 +6,14 @@ This is the implemented contract for review under DEMO-43/47. It has not been co
 
 Protected requests use `Authorization: Bearer <token>`. Role and event permissions are checked against current database records. Public signup creates participants only. Operator role provisioning uses `npm run users:set-role -- email role`; there is no public privilege-escalation endpoint.
 
+## Frontend and Postman handoff
+
+The Next.js browser client should set `NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:4000/api` and read that variable in its Axios configuration. Keep `CORS_ORIGIN=http://localhost:3000` if the frontend opens at that exact origin. The frontend example currently names a Vite variable and points to port 3001. Align both settings when wiring the Axios client.
+
+Import both files from [postman/](../postman/), select the local environment, and check `GET /health` and `GET /ready`. Set `email` and `password` for a local test account. Register or log in to save its bearer token in the selected environment. To switch between participant, organizer and judge, log in with the corresponding account. Set IDs from successful responses before sending dependent requests. The collection includes all 33 operations, with example responses and access requirements. Keep credentials and tokens local to your Postman instance.
+
+Event examples use fixed sample dates. Update all four dates together as needed. An organizer creates an event, participants update their profiles and register, and the organizer runs the matching proposal. After applying a proposal, participants accept invitations and the captain finalizes the team. Submissions, rubric, judge assignments and scores follow.
+
 ## Endpoint index
 
 | Method | Path | Access |
