@@ -1,0 +1,732 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "role": "public",
+    "body": null,
+    "response": {
+      "status": "ok"
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/ready",
+    "role": "public",
+    "body": null,
+    "response": {
+      "status": "ready"
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role": "public",
+    "body": {
+      "email": "participant@example.test",
+      "password": "{{password}}",
+      "fullName": "Demo Participant"
+    },
+    "response": {
+      "user": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "participant@example.test",
+        "fullName": "Demo Participant",
+        "role": "participant"
+      },
+      "token": "<access token>"
+    },
+    "status": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role": "public",
+    "body": {
+      "email": "participant@example.test",
+      "password": "{{password}}"
+    },
+    "response": {
+      "user": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "participant@example.test",
+        "fullName": "Demo Participant",
+        "role": "participant"
+      },
+      "token": "<access token>"
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/auth/me",
+    "role": "authenticated",
+    "body": null,
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "email": "participant@example.test",
+      "fullName": "Demo Participant",
+      "role": "participant"
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/profile",
+    "role": "participant",
+    "body": null,
+    "response": {
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 2,
+      "preferredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "interests": [
+        "education"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matchingOptIn": true
+    },
+    "status": 200
+  },
+  {
+    "method": "PUT",
+    "path": "/profile",
+    "role": "participant",
+    "body": {
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 2,
+      "preferredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "interests": [
+        "education"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matchingOptIn": true
+    },
+    "response": {
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "skills": [
+        "node",
+        "sql"
+      ],
+      "experience": 2,
+      "preferredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "interests": [
+        "education"
+      ],
+      "availability": [
+        "day-1"
+      ],
+      "matchingOptIn": true
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/events",
+    "role": "public",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "ownerId": "00000000-0000-4000-8000-000000000001",
+        "title": "Student Hackathon",
+        "description": "Demo event",
+        "rules": "Submit before deadline",
+        "startsAt": "2030-01-10T00:00:00Z",
+        "endsAt": "2030-01-12T00:00:00Z",
+        "registrationDeadline": "2030-01-05T00:00:00Z",
+        "submissionDeadline": "2030-01-12T00:00:00Z",
+        "timezone": "Asia/Bishkek",
+        "minTeamSize": 2,
+        "maxTeamSize": 3,
+        "requiredRoles": [
+          "backend",
+          "frontend"
+        ],
+        "requiredSkills": [
+          "node",
+          "react"
+        ],
+        "requireAvailability": true
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId",
+    "role": "public",
+    "body": null,
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "ownerId": "00000000-0000-4000-8000-000000000001",
+      "title": "Student Hackathon",
+      "description": "Demo event",
+      "rules": "Submit before deadline",
+      "startsAt": "2030-01-10T00:00:00Z",
+      "endsAt": "2030-01-12T00:00:00Z",
+      "registrationDeadline": "2030-01-05T00:00:00Z",
+      "submissionDeadline": "2030-01-12T00:00:00Z",
+      "timezone": "Asia/Bishkek",
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "requiredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "requiredSkills": [
+        "node",
+        "react"
+      ],
+      "requireAvailability": true
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events",
+    "role": "organizer",
+    "body": {
+      "title": "Student Hackathon",
+      "description": "Demo event",
+      "rules": "Submit before deadline",
+      "startsAt": "2030-01-10T00:00:00Z",
+      "endsAt": "2030-01-12T00:00:00Z",
+      "registrationDeadline": "2030-01-05T00:00:00Z",
+      "submissionDeadline": "2030-01-12T00:00:00Z",
+      "timezone": "Asia/Bishkek",
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "requiredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "requiredSkills": [
+        "node",
+        "react"
+      ],
+      "requireAvailability": true
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "ownerId": "00000000-0000-4000-8000-000000000001",
+      "title": "Student Hackathon",
+      "description": "Demo event",
+      "rules": "Submit before deadline",
+      "startsAt": "2030-01-10T00:00:00Z",
+      "endsAt": "2030-01-12T00:00:00Z",
+      "registrationDeadline": "2030-01-05T00:00:00Z",
+      "submissionDeadline": "2030-01-12T00:00:00Z",
+      "timezone": "Asia/Bishkek",
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "requiredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "requiredSkills": [
+        "node",
+        "react"
+      ],
+      "requireAvailability": true
+    },
+    "status": 201
+  },
+  {
+    "method": "PUT",
+    "path": "/events/:eventId",
+    "role": "event owner",
+    "body": {
+      "title": "Student Hackathon",
+      "description": "Demo event",
+      "rules": "Submit before deadline",
+      "startsAt": "2030-01-10T00:00:00Z",
+      "endsAt": "2030-01-12T00:00:00Z",
+      "registrationDeadline": "2030-01-05T00:00:00Z",
+      "submissionDeadline": "2030-01-12T00:00:00Z",
+      "timezone": "Asia/Bishkek",
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "requiredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "requiredSkills": [
+        "node",
+        "react"
+      ],
+      "requireAvailability": true
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "ownerId": "00000000-0000-4000-8000-000000000001",
+      "title": "Student Hackathon",
+      "description": "Demo event",
+      "rules": "Submit before deadline",
+      "startsAt": "2030-01-10T00:00:00Z",
+      "endsAt": "2030-01-12T00:00:00Z",
+      "registrationDeadline": "2030-01-05T00:00:00Z",
+      "submissionDeadline": "2030-01-12T00:00:00Z",
+      "timezone": "Asia/Bishkek",
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "requiredRoles": [
+        "backend",
+        "frontend"
+      ],
+      "requiredSkills": [
+        "node",
+        "react"
+      ],
+      "requireAvailability": true
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/registrations",
+    "role": "participant",
+    "body": {},
+    "response": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "status": "registered"
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/registrations/me",
+    "role": "participant",
+    "body": null,
+    "response": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "status": "registered"
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/registrations",
+    "role": "event owner",
+    "body": null,
+    "response": [
+      {
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "userId": "00000000-0000-4000-8000-000000000001",
+        "status": "registered",
+        "fullName": "Demo Participant",
+        "skills": [
+          "node",
+          "sql"
+        ],
+        "experience": 2,
+        "preferredRoles": [
+          "backend",
+          "frontend"
+        ],
+        "interests": [
+          "education"
+        ],
+        "availability": [
+          "day-1"
+        ],
+        "matchingOptIn": true
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/teams",
+    "role": "registered participant",
+    "body": {
+      "name": "Student Team"
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "captainId": "00000000-0000-4000-8000-000000000001",
+      "name": "Student Team",
+      "status": "draft"
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/teams",
+    "role": "event owner or registered participant (own/invited teams)",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "captainId": "00000000-0000-4000-8000-000000000001",
+        "name": "Student Team",
+        "status": "draft",
+        "members": [
+          {
+            "userId": "00000000-0000-4000-8000-000000000001",
+            "fullName": "Demo Participant",
+            "preferredRoles": [
+              "backend"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/teams/:teamId/invitations",
+    "role": "event owner or confirmed captain",
+    "body": {
+      "userId": "{{userId}}"
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "teamId": "00000000-0000-4000-8000-000000000001",
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "status": "pending"
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/invitations",
+    "role": "participant",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "teamId": "00000000-0000-4000-8000-000000000001",
+        "userId": "00000000-0000-4000-8000-000000000001",
+        "status": "pending",
+        "teamName": "Student Team"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/invitations/:invitationId/respond",
+    "role": "invited participant",
+    "body": {
+      "decision": "accept"
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "teamId": "00000000-0000-4000-8000-000000000001",
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "status": "accepted"
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/teams/:teamId/finalize",
+    "role": "event owner or confirmed captain",
+    "body": {},
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "captainId": "00000000-0000-4000-8000-000000000001",
+      "name": "Student Team",
+      "status": "ready"
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/team-moves",
+    "role": "event owner",
+    "body": {
+      "userId": "{{userId}}",
+      "targetTeamId": "{{targetTeamId}}"
+    },
+    "response": {
+      "moved": true
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/matching",
+    "role": "event owner",
+    "body": {
+      "minTeamSize": 2,
+      "maxTeamSize": 3,
+      "strategy": "weighted",
+      "weights": {
+        "skills": 3,
+        "experience": 1,
+        "roles": 3,
+        "interests": 2,
+        "availability": 1
+      }
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "status": "proposed",
+      "strategy": "weighted",
+      "teams": [
+        {
+          "members": [
+            "00000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000002"
+          ],
+          "roles": {
+            "backend": "00000000-0000-4000-8000-000000000001",
+            "frontend": "00000000-0000-4000-8000-000000000002"
+          },
+          "score": 0.8,
+          "criteria": {
+            "skills": 1,
+            "experience": 0.4,
+            "roles": 1,
+            "interests": 0.5,
+            "availability": 1
+          }
+        }
+      ],
+      "unassigned": [],
+      "warnings": []
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/proposals",
+    "role": "event owner",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "status": "proposed",
+        "strategy": "weighted",
+        "result": {
+          "strategy": "weighted",
+          "teams": [
+            {
+              "members": [
+                "00000000-0000-4000-8000-000000000001",
+                "00000000-0000-4000-8000-000000000002"
+              ],
+              "roles": {
+                "backend": "00000000-0000-4000-8000-000000000001",
+                "frontend": "00000000-0000-4000-8000-000000000002"
+              },
+              "score": 0.8,
+              "criteria": {
+                "skills": 1,
+                "experience": 0.4,
+                "roles": 1,
+                "interests": 0.5,
+                "availability": 1
+              }
+            }
+          ],
+          "unassigned": [],
+          "warnings": []
+        }
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/proposals/:proposalId/apply",
+    "role": "event owner",
+    "body": {},
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "status": "applied"
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/proposals/:proposalId/discard",
+    "role": "event owner",
+    "body": {},
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "status": "discarded"
+    },
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/teams/:teamId/submission",
+    "role": "confirmed ready team member",
+    "body": {
+      "title": "Student Project",
+      "repositoryUrl": "https://github.com/example/project",
+      "demoUrl": "https://example.test/demo"
+    },
+    "response": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "teamId": "00000000-0000-4000-8000-000000000001",
+      "title": "Student Project",
+      "repositoryUrl": "https://github.com/example/project",
+      "demoUrl": "https://example.test/demo",
+      "submittedAt": "2030-01-11T12:00:00Z"
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/submissions",
+    "role": "event owner",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "teamId": "00000000-0000-4000-8000-000000000001",
+        "title": "Student Project",
+        "repositoryUrl": "https://github.com/example/project",
+        "demoUrl": "https://example.test/demo",
+        "submittedAt": "2030-01-11T12:00:00Z"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/rubric",
+    "role": "event owner or assigned judge",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "name": "Technical quality",
+        "maxScore": "5",
+        "weight": "1"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "PUT",
+    "path": "/events/:eventId/rubric",
+    "role": "event owner",
+    "body": {
+      "criteria": [
+        {
+          "name": "Technical quality",
+          "maxScore": 5,
+          "weight": 1
+        }
+      ]
+    },
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "name": "Technical quality",
+        "maxScore": "5",
+        "weight": "1"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/events/:eventId/judge-assignments",
+    "role": "event owner",
+    "body": {
+      "judgeId": "{{judgeId}}",
+      "submissionId": "{{submissionId}}"
+    },
+    "response": {
+      "eventId": "00000000-0000-4000-8000-000000000001",
+      "submissionId": "00000000-0000-4000-8000-000000000001",
+      "judgeId": "00000000-0000-4000-8000-000000000001"
+    },
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/judging/assignments",
+    "role": "judge",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "teamId": "00000000-0000-4000-8000-000000000001",
+        "title": "Student Project",
+        "repositoryUrl": "https://github.com/example/project",
+        "demoUrl": "https://example.test/demo",
+        "submittedAt": "2030-01-11T12:00:00Z",
+        "judgeId": "00000000-0000-4000-8000-000000000001",
+        "eventTitle": "Student Hackathon"
+      }
+    ],
+    "status": 200
+  },
+  {
+    "method": "PUT",
+    "path": "/events/:eventId/submissions/:submissionId/evaluation",
+    "role": "assigned judge",
+    "body": {
+      "scores": [
+        {
+          "criterionId": "{{criterionId}}",
+          "value": 4
+        }
+      ],
+      "comment": "Reviewed"
+    },
+    "response": {
+      "saved": true
+    },
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/events/:eventId/results",
+    "role": "event owner",
+    "body": null,
+    "response": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "title": "Student Project",
+        "teamId": "00000000-0000-4000-8000-000000000001",
+        "assignedJudges": 1,
+        "completedJudges": 1,
+        "score": 80,
+        "rank": 1
+      }
+    ],
+    "status": 200
+  }
+]

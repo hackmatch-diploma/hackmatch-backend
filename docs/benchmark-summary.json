@@ -1,0 +1,61 @@
+{
+  "datasetVersion": "synthetic-v1",
+  "revision": "e3246a39df16e59d1d3af9865e9f1cc6bcebb2e7",
+  "generatedAt": "2026-12-10T11:44:12.535Z",
+  "environment": {
+    "node": "v24.20.0",
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     "
+  },
+  "constraints": {
+    "min": 3,
+    "max": 4,
+    "requiredRoles": [
+      "backend",
+      "frontend"
+    ],
+    "requiredSkills": [
+      "node",
+      "react"
+    ],
+    "requireAvailability": true
+  },
+  "notes": [
+    "Synthetic data only; no conclusions about real team performance.",
+    "Random grouping reports violations rather than hiding invalid teams.",
+    "Manual allocation and human usability trials are not performed by this script."
+  ],
+  "strategies": {
+    "rule-based": {
+      "runs": 90,
+      "duplicates": 0,
+      "invalidTeams": 0,
+      "unassigned": 0,
+      "meanRoleCoverage": 1,
+      "meanMilliseconds": 1.0313544444443128,
+      "maxMilliseconds": 31.064599999999984,
+      "meanSkillCount": 4.3565555555555555
+    },
+    "weighted": {
+      "runs": 90,
+      "duplicates": 0,
+      "invalidTeams": 0,
+      "unassigned": 0,
+      "meanRoleCoverage": 1,
+      "meanMilliseconds": 252.01915111111109,
+      "maxMilliseconds": 1180.807499999999,
+      "meanSkillCount": 4.367984805318139
+    },
+    "random": {
+      "runs": 90,
+      "duplicates": 0,
+      "invalidTeams": 234,
+      "unassigned": 0,
+      "meanRoleCoverage": 0.917,
+      "meanMilliseconds": 0.02243333333333971,
+      "maxMilliseconds": 0.3301000000000158,
+      "meanSkillCount": 4.196611111111111
+    }
+  }
+}
