@@ -15,25 +15,11 @@
   },
   "item": [
     {
-      "name": "GET /health",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/health",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        }
-      },
-      "response": [
+      "name": "Health",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /health",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -47,38 +33,38 @@
               "type": "noauth"
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/health",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\"\n}"
             }
-          ],
-          "body": "{\n  \"status\": \"ok\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /ready",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/ready",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /ready",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -92,47 +78,82 @@
               "type": "noauth"
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/ready",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ready\"\n}"
             }
-          ],
-          "body": "{\n  \"status\": \"ready\"\n}"
+          ]
+        },
+        {
+          "name": "GET /judging/assignments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/judging/assignments",
+            "description": "Required access: judge"
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/judging/assignments",
+                "description": "Required access: judge"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"repositoryUrl\": \"https://github.com/example/project\",\n    \"demoUrl\": \"https://example.test/demo\",\n    \"submittedAt\": \"2030-01-11T12:00:00Z\",\n    \"judgeId\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventTitle\": \"Student Hackathon\"\n  }\n]"
+            }
+          ]
         }
       ]
     },
     {
-      "name": "POST /auth/register",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/auth/register",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"participant@example.test\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Demo Participant\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+      "name": "Authentication",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /auth/register",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -147,7 +168,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"participant@example.test\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Demo Participant\"\n}",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Demo Participant\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -155,47 +176,61 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/auth/register",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"fullName\": \"Demo Participant\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"email\": \"participant@example.test\",\n    \"fullName\": \"Demo Participant\",\n    \"role\": \"participant\"\n  },\n  \"token\": \"<access token>\"\n}"
             }
           ],
-          "body": "{\n  \"user\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"email\": \"participant@example.test\",\n    \"fullName\": \"Demo Participant\",\n    \"role\": \"participant\"\n  },\n  \"token\": \"<access token>\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "POST /auth/login",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/auth/login",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"participant@example.test\",\n  \"password\": \"{{password}}\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const { token } = pm.response.json();",
+                  "  if (typeof token === \"string\" && token) pm.environment.set(\"token\", token);",
+                  "}"
+                ]
+              }
             }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /auth/login",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -210,7 +245,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"participant@example.test\",\n  \"password\": \"{{password}}\"\n}",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -218,35 +253,61 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/auth/login",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"email\": \"participant@example.test\",\n    \"fullName\": \"Demo Participant\",\n    \"role\": \"participant\"\n  },\n  \"token\": \"<access token>\"\n}"
             }
           ],
-          "body": "{\n  \"user\": {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"email\": \"participant@example.test\",\n    \"fullName\": \"Demo Participant\",\n    \"role\": \"participant\"\n  },\n  \"token\": \"<access token>\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /auth/me",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/auth/me",
-        "description": "Required access: authenticated"
-      },
-      "response": [
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const { token } = pm.response.json();",
+                  "  if (typeof token === \"string\" && token) pm.environment.set(\"token\", token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /auth/me",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -257,35 +318,40 @@
             "url": "{{baseUrl}}/auth/me",
             "description": "Required access: authenticated"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/auth/me",
+                "description": "Required access: authenticated"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"email\": \"participant@example.test\",\n  \"fullName\": \"Demo Participant\",\n  \"role\": \"participant\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"email\": \"participant@example.test\",\n  \"fullName\": \"Demo Participant\",\n  \"role\": \"participant\"\n}"
+          ]
         }
       ]
     },
     {
-      "name": "GET /profile",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/profile",
-        "description": "Required access: participant"
-      },
-      "response": [
+      "name": "Participant profile",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /profile",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -296,44 +362,35 @@
             "url": "{{baseUrl}}/profile",
             "description": "Required access: participant"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/profile",
+                "description": "Required access: participant"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}"
             }
-          ],
-          "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}"
-        }
-      ]
-    },
-    {
-      "name": "PUT /profile",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/profile",
-        "description": "Required access: participant",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "PUT /profile",
+          "request": {
             "method": "PUT",
             "header": [
               {
@@ -353,38 +410,49 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/profile",
+                "description": "Required access: participant",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}"
             }
-          ],
-          "body": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"skills\": [\n    \"node\",\n    \"sql\"\n  ],\n  \"experience\": 2,\n  \"preferredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"interests\": [\n    \"education\"\n  ],\n  \"availability\": [\n    \"day-1\"\n  ],\n  \"matchingOptIn\": true\n}"
+          ]
         }
       ]
     },
     {
-      "name": "GET /events",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        }
-      },
-      "response": [
+      "name": "Events",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -398,38 +466,38 @@
               "type": "noauth"
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Hackathon\",\n    \"description\": \"Demo event\",\n    \"rules\": \"Submit before deadline\",\n    \"startsAt\": \"2030-01-10T00:00:00Z\",\n    \"endsAt\": \"2030-01-12T00:00:00Z\",\n    \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n    \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n    \"timezone\": \"Asia/Bishkek\",\n    \"minTeamSize\": 2,\n    \"maxTeamSize\": 3,\n    \"requiredRoles\": [\n      \"backend\",\n      \"frontend\"\n    ],\n    \"requiredSkills\": [\n      \"node\",\n      \"react\"\n    ],\n    \"requireAvailability\": true\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Hackathon\",\n    \"description\": \"Demo event\",\n    \"rules\": \"Submit before deadline\",\n    \"startsAt\": \"2030-01-10T00:00:00Z\",\n    \"endsAt\": \"2030-01-12T00:00:00Z\",\n    \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n    \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n    \"timezone\": \"Asia/Bishkek\",\n    \"minTeamSize\": 2,\n    \"maxTeamSize\": 3,\n    \"requiredRoles\": [\n      \"backend\",\n      \"frontend\"\n    ],\n    \"requiredSkills\": [\n      \"node\",\n      \"react\"\n    ],\n    \"requireAvailability\": true\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}",
-        "description": "Required access: public",
-        "auth": {
-          "type": "noauth"
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -443,44 +511,38 @@
               "type": "noauth"
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}",
+                "description": "Required access: public",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
-        }
-      ]
-    },
-    {
-      "name": "POST /events",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events",
-        "description": "Required access: organizer",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -500,44 +562,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events",
+                "description": "Required access: organizer",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
-        }
-      ]
-    },
-    {
-      "name": "PUT /events/:eventId",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "PUT /events/:eventId",
+          "request": {
             "method": "PUT",
             "header": [
               {
@@ -557,44 +619,49 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"ownerId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Hackathon\",\n  \"description\": \"Demo event\",\n  \"rules\": \"Submit before deadline\",\n  \"startsAt\": \"2030-01-10T00:00:00Z\",\n  \"endsAt\": \"2030-01-12T00:00:00Z\",\n  \"registrationDeadline\": \"2030-01-05T00:00:00Z\",\n  \"submissionDeadline\": \"2030-01-12T00:00:00Z\",\n  \"timezone\": \"Asia/Bishkek\",\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"requiredRoles\": [\n    \"backend\",\n    \"frontend\"\n  ],\n  \"requiredSkills\": [\n    \"node\",\n    \"react\"\n  ],\n  \"requireAvailability\": true\n}"
+          ]
         }
       ]
     },
     {
-      "name": "POST /events/:eventId/registrations",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/registrations",
-        "description": "Required access: participant",
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+      "name": "Event registrations",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/registrations",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -614,35 +681,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/registrations",
+                "description": "Required access: participant",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"registered\"\n}"
             }
-          ],
-          "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"registered\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/registrations/me",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/registrations/me",
-        "description": "Required access: participant"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/registrations/me",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -653,35 +729,35 @@
             "url": "{{baseUrl}}/events/{{eventId}}/registrations/me",
             "description": "Required access: participant"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/registrations/me",
+                "description": "Required access: participant"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"registered\"\n}"
             }
-          ],
-          "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"registered\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/registrations",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/registrations",
-        "description": "Required access: event owner"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/registrations",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -692,44 +768,40 @@
             "url": "{{baseUrl}}/events/{{eventId}}/registrations",
             "description": "Required access: event owner"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/registrations",
+                "description": "Required access: event owner"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"userId\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"registered\",\n    \"fullName\": \"Demo Participant\",\n    \"skills\": [\n      \"node\",\n      \"sql\"\n    ],\n    \"experience\": 2,\n    \"preferredRoles\": [\n      \"backend\",\n      \"frontend\"\n    ],\n    \"interests\": [\n      \"education\"\n    ],\n    \"availability\": [\n      \"day-1\"\n    ],\n    \"matchingOptIn\": true\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"userId\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"registered\",\n    \"fullName\": \"Demo Participant\",\n    \"skills\": [\n      \"node\",\n      \"sql\"\n    ],\n    \"experience\": 2,\n    \"preferredRoles\": [\n      \"backend\",\n      \"frontend\"\n    ],\n    \"interests\": [\n      \"education\"\n    ],\n    \"availability\": [\n      \"day-1\"\n    ],\n    \"matchingOptIn\": true\n  }\n]"
+          ]
         }
       ]
     },
     {
-      "name": "POST /events/:eventId/teams",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/teams",
-        "description": "Required access: registered participant",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Student Team\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+      "name": "Teams and invitations",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/teams",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -749,35 +821,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/teams",
+                "description": "Required access: registered participant",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Student Team\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Student Team\",\n  \"status\": \"draft\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Student Team\",\n  \"status\": \"draft\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/teams",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/teams",
-        "description": "Required access: event owner or registered participant (own/invited teams)"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/teams",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -788,44 +869,35 @@
             "url": "{{baseUrl}}/events/{{eventId}}/teams",
             "description": "Required access: event owner or registered participant (own/invited teams)"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/teams",
+                "description": "Required access: event owner or registered participant (own/invited teams)"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Student Team\",\n    \"status\": \"draft\",\n    \"members\": [\n      {\n        \"userId\": \"00000000-0000-4000-8000-000000000001\",\n        \"fullName\": \"Demo Participant\",\n        \"preferredRoles\": [\n          \"backend\"\n        ]\n      }\n    ]\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Student Team\",\n    \"status\": \"draft\",\n    \"members\": [\n      {\n        \"userId\": \"00000000-0000-4000-8000-000000000001\",\n        \"fullName\": \"Demo Participant\",\n        \"preferredRoles\": [\n          \"backend\"\n        ]\n      }\n    ]\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/teams/:teamId/invitations",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/invitations",
-        "description": "Required access: event owner or confirmed captain",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/teams/:teamId/invitations",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -845,35 +917,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/invitations",
+                "description": "Required access: event owner or confirmed captain",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"pending\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"pending\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /invitations",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/invitations",
-        "description": "Required access: participant"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /invitations",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -884,44 +965,35 @@
             "url": "{{baseUrl}}/invitations",
             "description": "Required access: participant"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/invitations",
+                "description": "Required access: participant"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"userId\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"pending\",\n    \"teamName\": \"Student Team\"\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"userId\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"pending\",\n    \"teamName\": \"Student Team\"\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/invitations/:invitationId/respond",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/invitations/{{invitationId}}/respond",
-        "description": "Required access: invited participant",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"decision\": \"accept\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/invitations/:invitationId/respond",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -941,44 +1013,44 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/invitations/{{invitationId}}/respond",
+                "description": "Required access: invited participant",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"decision\": \"accept\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"accepted\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"userId\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"accepted\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/teams/:teamId/finalize",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/finalize",
-        "description": "Required access: event owner or confirmed captain",
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/teams/:teamId/finalize",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -998,44 +1070,44 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/finalize",
+                "description": "Required access: event owner or confirmed captain",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Student Team\",\n  \"status\": \"ready\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"captainId\": \"00000000-0000-4000-8000-000000000001\",\n  \"name\": \"Student Team\",\n  \"status\": \"ready\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/team-moves",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/team-moves",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"targetTeamId\": \"{{targetTeamId}}\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/team-moves",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1055,44 +1127,49 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/team-moves",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"targetTeamId\": \"{{targetTeamId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"moved\": true\n}"
             }
-          ],
-          "body": "{\n  \"moved\": true\n}"
+          ]
         }
       ]
     },
     {
-      "name": "POST /events/:eventId/matching",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/matching",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"strategy\": \"weighted\",\n  \"weights\": {\n    \"skills\": 3,\n    \"experience\": 1,\n    \"roles\": 3,\n    \"interests\": 2,\n    \"availability\": 1\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+      "name": "Team matching",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/matching",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1112,35 +1189,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/matching",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"minTeamSize\": 2,\n  \"maxTeamSize\": 3,\n  \"strategy\": \"weighted\",\n  \"weights\": {\n    \"skills\": 3,\n    \"experience\": 1,\n    \"roles\": 3,\n    \"interests\": 2,\n    \"availability\": 1\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"proposed\",\n  \"strategy\": \"weighted\",\n  \"teams\": [\n    {\n      \"members\": [\n        \"00000000-0000-4000-8000-000000000001\",\n        \"00000000-0000-4000-8000-000000000002\"\n      ],\n      \"roles\": {\n        \"backend\": \"00000000-0000-4000-8000-000000000001\",\n        \"frontend\": \"00000000-0000-4000-8000-000000000002\"\n      },\n      \"score\": 0.8,\n      \"criteria\": {\n        \"skills\": 1,\n        \"experience\": 0.4,\n        \"roles\": 1,\n        \"interests\": 0.5,\n        \"availability\": 1\n      }\n    }\n  ],\n  \"unassigned\": [],\n  \"warnings\": []\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"proposed\",\n  \"strategy\": \"weighted\",\n  \"teams\": [\n    {\n      \"members\": [\n        \"00000000-0000-4000-8000-000000000001\",\n        \"00000000-0000-4000-8000-000000000002\"\n      ],\n      \"roles\": {\n        \"backend\": \"00000000-0000-4000-8000-000000000001\",\n        \"frontend\": \"00000000-0000-4000-8000-000000000002\"\n      },\n      \"score\": 0.8,\n      \"criteria\": {\n        \"skills\": 1,\n        \"experience\": 0.4,\n        \"roles\": 1,\n        \"interests\": 0.5,\n        \"availability\": 1\n      }\n    }\n  ],\n  \"unassigned\": [],\n  \"warnings\": []\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/proposals",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/proposals",
-        "description": "Required access: event owner"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/proposals",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -1151,44 +1237,35 @@
             "url": "{{baseUrl}}/events/{{eventId}}/proposals",
             "description": "Required access: event owner"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/proposals",
+                "description": "Required access: event owner"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"proposed\",\n    \"strategy\": \"weighted\",\n    \"result\": {\n      \"strategy\": \"weighted\",\n      \"teams\": [\n        {\n          \"members\": [\n            \"00000000-0000-4000-8000-000000000001\",\n            \"00000000-0000-4000-8000-000000000002\"\n          ],\n          \"roles\": {\n            \"backend\": \"00000000-0000-4000-8000-000000000001\",\n            \"frontend\": \"00000000-0000-4000-8000-000000000002\"\n          },\n          \"score\": 0.8,\n          \"criteria\": {\n            \"skills\": 1,\n            \"experience\": 0.4,\n            \"roles\": 1,\n            \"interests\": 0.5,\n            \"availability\": 1\n          }\n        }\n      ],\n      \"unassigned\": [],\n      \"warnings\": []\n    }\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"status\": \"proposed\",\n    \"strategy\": \"weighted\",\n    \"result\": {\n      \"strategy\": \"weighted\",\n      \"teams\": [\n        {\n          \"members\": [\n            \"00000000-0000-4000-8000-000000000001\",\n            \"00000000-0000-4000-8000-000000000002\"\n          ],\n          \"roles\": {\n            \"backend\": \"00000000-0000-4000-8000-000000000001\",\n            \"frontend\": \"00000000-0000-4000-8000-000000000002\"\n          },\n          \"score\": 0.8,\n          \"criteria\": {\n            \"skills\": 1,\n            \"experience\": 0.4,\n            \"roles\": 1,\n            \"interests\": 0.5,\n            \"availability\": 1\n          }\n        }\n      ],\n      \"unassigned\": [],\n      \"warnings\": []\n    }\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/proposals/:proposalId/apply",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/proposals/{{proposalId}}/apply",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/proposals/:proposalId/apply",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1208,44 +1285,44 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/proposals/{{proposalId}}/apply",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"applied\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"applied\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/proposals/:proposalId/discard",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/proposals/{{proposalId}}/discard",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/proposals/:proposalId/discard",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1265,44 +1342,49 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/proposals/{{proposalId}}/discard",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"discarded\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"status\": \"discarded\"\n}"
+          ]
         }
       ]
     },
     {
-      "name": "POST /events/:eventId/teams/:teamId/submission",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/submission",
-        "description": "Required access: confirmed ready team member",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Student Project\",\n  \"repositoryUrl\": \"https://github.com/example/project\",\n  \"demoUrl\": \"https://example.test/demo\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+      "name": "Submissions and judging",
+      "item": [
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/teams/:teamId/submission",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1322,35 +1404,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/teams/{{teamId}}/submission",
+                "description": "Required access: confirmed ready team member",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Student Project\",\n  \"repositoryUrl\": \"https://github.com/example/project\",\n  \"demoUrl\": \"https://example.test/demo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Project\",\n  \"repositoryUrl\": \"https://github.com/example/project\",\n  \"demoUrl\": \"https://example.test/demo\",\n  \"submittedAt\": \"2030-01-11T12:00:00Z\"\n}"
             }
-          ],
-          "body": "{\n  \"id\": \"00000000-0000-4000-8000-000000000001\",\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n  \"title\": \"Student Project\",\n  \"repositoryUrl\": \"https://github.com/example/project\",\n  \"demoUrl\": \"https://example.test/demo\",\n  \"submittedAt\": \"2030-01-11T12:00:00Z\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/submissions",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/submissions",
-        "description": "Required access: event owner"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/submissions",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -1361,35 +1452,35 @@
             "url": "{{baseUrl}}/events/{{eventId}}/submissions",
             "description": "Required access: event owner"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/submissions",
+                "description": "Required access: event owner"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"repositoryUrl\": \"https://github.com/example/project\",\n    \"demoUrl\": \"https://example.test/demo\",\n    \"submittedAt\": \"2030-01-11T12:00:00Z\"\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"repositoryUrl\": \"https://github.com/example/project\",\n    \"demoUrl\": \"https://example.test/demo\",\n    \"submittedAt\": \"2030-01-11T12:00:00Z\"\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/rubric",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/rubric",
-        "description": "Required access: event owner or assigned judge"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/rubric",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -1400,44 +1491,35 @@
             "url": "{{baseUrl}}/events/{{eventId}}/rubric",
             "description": "Required access: event owner or assigned judge"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/rubric",
+                "description": "Required access: event owner or assigned judge"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Technical quality\",\n    \"maxScore\": \"5\",\n    \"weight\": \"1\"\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Technical quality\",\n    \"maxScore\": \"5\",\n    \"weight\": \"1\"\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "PUT /events/:eventId/rubric",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/rubric",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"criteria\": [\n    {\n      \"name\": \"Technical quality\",\n      \"maxScore\": 5,\n      \"weight\": 1\n    }\n  ]\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "PUT /events/:eventId/rubric",
+          "request": {
             "method": "PUT",
             "header": [
               {
@@ -1457,44 +1539,44 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/rubric",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"criteria\": [\n    {\n      \"name\": \"Technical quality\",\n      \"maxScore\": 5,\n      \"weight\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Technical quality\",\n    \"maxScore\": \"5\",\n    \"weight\": \"1\"\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"name\": \"Technical quality\",\n    \"maxScore\": \"5\",\n    \"weight\": \"1\"\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "POST /events/:eventId/judge-assignments",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/judge-assignments",
-        "description": "Required access: event owner",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"judgeId\": \"{{judgeId}}\",\n  \"submissionId\": \"{{submissionId}}\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "POST /events/:eventId/judge-assignments",
+          "request": {
             "method": "POST",
             "header": [
               {
@@ -1514,83 +1596,44 @@
               }
             }
           },
-          "status": "Created",
-          "code": 201,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/judge-assignments",
+                "description": "Required access: event owner",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"judgeId\": \"{{judgeId}}\",\n  \"submissionId\": \"{{submissionId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"submissionId\": \"00000000-0000-4000-8000-000000000001\",\n  \"judgeId\": \"00000000-0000-4000-8000-000000000001\"\n}"
             }
-          ],
-          "body": "{\n  \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"submissionId\": \"00000000-0000-4000-8000-000000000001\",\n  \"judgeId\": \"00000000-0000-4000-8000-000000000001\"\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /judging/assignments",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/judging/assignments",
-        "description": "Required access: judge"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/judging/assignments",
-            "description": "Required access: judge"
-          },
-          "status": "OK",
-          "code": 200,
-          "header": [
-            {
-              "key": "Content-Type",
-              "value": "application/json"
-            }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventId\": \"00000000-0000-4000-8000-000000000001\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"repositoryUrl\": \"https://github.com/example/project\",\n    \"demoUrl\": \"https://example.test/demo\",\n    \"submittedAt\": \"2030-01-11T12:00:00Z\",\n    \"judgeId\": \"00000000-0000-4000-8000-000000000001\",\n    \"eventTitle\": \"Student Hackathon\"\n  }\n]"
-        }
-      ]
-    },
-    {
-      "name": "PUT /events/:eventId/submissions/:submissionId/evaluation",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/submissions/{{submissionId}}/evaluation",
-        "description": "Required access: assigned judge",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"scores\": [\n    {\n      \"criterionId\": \"{{criterionId}}\",\n      \"value\": 4\n    }\n  ],\n  \"comment\": \"Reviewed\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
-      "response": [
-        {
-          "name": "Example",
-          "originalRequest": {
+          "name": "PUT /events/:eventId/submissions/:submissionId/evaluation",
+          "request": {
             "method": "PUT",
             "header": [
               {
@@ -1610,35 +1653,44 @@
               }
             }
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/submissions/{{submissionId}}/evaluation",
+                "description": "Required access: assigned judge",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"scores\": [\n    {\n      \"criterionId\": \"{{criterionId}}\",\n      \"value\": 4\n    }\n  ],\n  \"comment\": \"Reviewed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saved\": true\n}"
             }
-          ],
-          "body": "{\n  \"saved\": true\n}"
-        }
-      ]
-    },
-    {
-      "name": "GET /events/:eventId/results",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{baseUrl}}/events/{{eventId}}/results",
-        "description": "Required access: event owner"
-      },
-      "response": [
+          ]
+        },
         {
-          "name": "Example",
-          "originalRequest": {
+          "name": "GET /events/:eventId/results",
+          "request": {
             "method": "GET",
             "header": [
               {
@@ -1649,15 +1701,31 @@
             "url": "{{baseUrl}}/events/{{eventId}}/results",
             "description": "Required access: event owner"
           },
-          "status": "OK",
-          "code": 200,
-          "header": [
+          "response": [
             {
-              "key": "Content-Type",
-              "value": "application/json"
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/events/{{eventId}}/results",
+                "description": "Required access: event owner"
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"assignedJudges\": 1,\n    \"completedJudges\": 1,\n    \"score\": 80,\n    \"rank\": 1\n  }\n]"
             }
-          ],
-          "body": "[\n  {\n    \"id\": \"00000000-0000-4000-8000-000000000001\",\n    \"title\": \"Student Project\",\n    \"teamId\": \"00000000-0000-4000-8000-000000000001\",\n    \"assignedJudges\": 1,\n    \"completedJudges\": 1,\n    \"score\": 80,\n    \"rank\": 1\n  }\n]"
+          ]
         }
       ]
     }
