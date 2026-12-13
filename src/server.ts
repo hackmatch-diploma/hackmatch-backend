@@ -20,6 +20,7 @@ async function start() {
 
   server.on('listening', () => {
     console.log('HackMatch API listening on http://' + host + ':' + config.port);
+    if (!db) console.warn('Health-only mode: set DATABASE_URL and JWT_SECRET to enable business routes. Check GET /api/ready.');
   });
   server.on('error', (error: NodeJS.ErrnoException) => {
     if (error.code === 'EADDRINUSE') {

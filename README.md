@@ -26,7 +26,7 @@ PostgreSQL is the application's persistent store. The development test helper st
 ## Setup from a new machine
 
 ```powershell
-git clone --branch feature/backend-mvp https://github.com/hackmatch-diploma/hackmatch-backend.git
+git clone https://github.com/hackmatch-diploma/hackmatch-backend.git
 cd hackmatch-backend
 npm ci
 Copy-Item .env.example .env
@@ -57,7 +57,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 For the supplied Docker database, start Docker Desktop, then:
 
 ```powershell
-docker compose up -d db
+docker compose up -d --wait db
 npm run db:migrate
 npm run db:seed -- 60
 npm run dev
@@ -124,6 +124,20 @@ Health returns 200 and {"status":"ok"}; ready returns 200 and {"status":"ready"}
 Tests cover HTTP/configuration/startup, PostgreSQL migrations, auth, ownership, profiles, registration, invitations/concurrent acceptance, matching proposal transactions, deadlines, judging and seed repeatability.
 By default the test helper uses temporary isolated PostgreSQL clusters. On Windows it copies bundled test binaries to an ASCII temporary path because initdb cannot re-execute reliably through a non-ASCII binary path. Temporary clusters are stopped, with files retained under the OS temporary directory for debugging. It does not modify an installed production database.
 Alternatively set TEST_DATABASE_URL to a disposable PostgreSQL instance. Tests create an isolated randomly named schema, then remove only that schema. Never point tests at a production system.
+
+## Troubleshoot a local 404
+
+Use the same base URL in Postman or Insomnia: `http://127.0.0.1:4000/api` when `PORT=4000`. Append the path once. A browser address bar sends GET, so use `POST /api/auth/login` from an HTTP client for login.
+
+Start with these requests:
+
+| Request | Expected result | If it differs |
+| --- | --- | --- |
+| `GET /api/health` | 200, `{"status":"ok"}` | Check the backend process, host, port and `/api` prefix. |
+| `GET /api/ready` | 200, `{"status":"ready"}` | `503 DATABASE_NOT_CONFIGURED` means the server started without `DATABASE_URL`. Fill `DATABASE_URL` and `JWT_SECRET` in the backend's `.env`, start PostgreSQL, run `npm run db:migrate`, then restart the server. |
+| `GET /api/events` | 200 and a JSON array, empty on a fresh database | If ready is 200 but this gives 404, compare the method and full URL against the [endpoint index](docs/API.md#endpoint-index). |
+
+In health-only mode, business routes such as `/api/events` and `/api/auth/login` return 404. For Insomnia, set your environment URL to the base URL above or paste the full URL directly. Check the resolved URL before sending a request.
 
 ## API and Postman
 
