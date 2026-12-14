@@ -144,7 +144,7 @@ In health-only mode, business routes such as `/api/events` and `/api/auth/login`
 [Endpoint index, all request/response examples, permission rules and unresolved review decisions](docs/API.md).
 Import postman/HackMatch.postman_collection.json and postman/local.postman_environment.json. Fill private password/token and created resource IDs locally. Exported environment values contain no active secrets. Sharing a local JSON file is not proof that everyone has access to a hosted workspace.
 
-The frontend currently uses Bun/Next.js. Its example API port3001 and VITE_API_BASE_URL need agreement under DEMO-43/47; this backend uses npm and defaults4000. No frontend files are changed here.
+For the Next.js frontend, see the [local API configuration and browser checks](docs/API.md#frontend-and-postman-handoff).
 
 ## Matching evaluation
 
