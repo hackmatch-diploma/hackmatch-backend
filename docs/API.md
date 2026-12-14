@@ -8,7 +8,11 @@ Protected requests use `Authorization: Bearer <token>`. Role and event permissio
 
 ## Frontend and Postman handoff
 
-The Next.js browser client should set `NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:4000/api` and read that variable in its Axios configuration. Keep `CORS_ORIGIN=http://localhost:3000` if the frontend opens at that exact origin. The frontend example currently names a Vite variable and points to port 3001. Align both settings when wiring the Axios client.
+The Next.js frontend reads `NEXT_PUBLIC_API_BASE_URL` in its Axios client. Its `.env.example` uses `http://127.0.0.1:4000/api`. Use that value in the frontend's local environment, then restart Next.js if the value changes.
+
+Set the backend's `CORS_ORIGIN` to the exact origin where Next.js is running. For example, use `http://localhost:3000` when the frontend is open at that address. If you open it at `http://127.0.0.1:3000`, use that origin instead. Restart the backend after changing CORS settings.
+
+Check `GET /api/ready` first. Then create a participant account, sign in, open the profile, and save a change. Reload the page to check persistence. The profile editor preserves the existing availability and matching opt-in fields. To prepare a profile for a matching test, set both fields in `PUT /api/profile` using Postman or Insomnia and use availability labels shared by the test participants.
 
 Import both files from [postman/](../postman/), select the local environment, and check `GET /health` and `GET /ready`. Set `email` and `password` for a local test account. Register or log in to save its bearer token in the selected environment. To switch between participant, organizer and judge, log in with the corresponding account. Set IDs from successful responses before sending dependent requests. The collection includes all 33 operations, with example responses and access requirements. Keep credentials and tokens local to your Postman instance.
 
