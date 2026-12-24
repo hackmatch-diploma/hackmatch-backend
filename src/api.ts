@@ -214,9 +214,9 @@ export function createApi(db: Database, secret: string, now = () => new Date()) 
   api.post('/events/:eventId/matching', requireRole('organizer'), async (req, res) => {
     const b = matchingBody.parse(req.body);
     send(res, await action(req, true, async (tx, e) => {
-      ensure(b.minTeamSize === e.min_team_size && b.maxTeamSize === e.max_team_size, 409, 'CONSTRAINT_MISMATCH', 'Update the event constraints before running a different team size');
+      ensure(b.minTeamSize >= e.min_team_size && b.maxTeamSize <= e.max_team_size, 409, 'CONSTRAINT_MISMATCH', 'Team size must be within the event limits');
       const profiles = await availableProfiles(tx, e.id);
-      const result = formTeams(profiles, constraints(e), b.strategy, b.weights ?? defaultWeights);
+      const result = formTeams(profiles, { ...constraints(e), min: b.minTeamSize, max: b.maxTeamSize }, b.strategy, b.weights ?? defaultWeights);
       const proposalId = randomUUID();
       await tx.query('INSERT INTO proposals(id,event_id,strategy,result,fingerprint) VALUES($1,$2,$3,$4,$5)', [proposalId, e.id, b.strategy, JSON.stringify(result), fingerprint(e, profiles)]);
       await audit(tx, req, e.id, 'matching.proposed', { proposalId }); return { id: proposalId, status: 'proposed', ...result };
