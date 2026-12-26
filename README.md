@@ -144,6 +144,8 @@ In health-only mode, business routes such as `/api/events` and `/api/auth/login`
 [Endpoint index, all request/response examples, permission rules and unresolved review decisions](docs/API.md).
 Import postman/HackMatch.postman_collection.json and postman/local.postman_environment.json. Fill private password/token and created resource IDs locally. Exported environment values contain no active secrets. Sharing a local JSON file is not proof that everyone has access to a hosted workspace.
 
+For Insomnia, import insomnia/HackMatch.insomnia.json, then fill `email` and `password` in the base environment. Login and register save the token automatically.
+
 For the Next.js frontend, see the [local API configuration and browser checks](docs/API.md#frontend-and-postman-handoff).
 
 ## Matching evaluation
