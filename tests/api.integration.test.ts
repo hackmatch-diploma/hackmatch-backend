@@ -135,6 +135,18 @@ describe('PostgreSQL-backed API', () => {
     await request(app).post('/api/events/' + eventId + '/proposals/' + rerun.body.id + '/apply').set('Authorization', auth(owner)).expect(409);
   });
 
+  it('forms teams with the size chosen for the run, within the event limits', async () => {
+    const owner = await account('organizer'), eventId = await event(owner, 2, 4);
+    await Promise.all([1, 2, 3, 4].map(() => participant(eventId)));
+    const run = (minTeamSize: number, maxTeamSize: number) => request(app).post('/api/events/' + eventId + '/matching').set('Authorization', auth(owner)).send({ minTeamSize, maxTeamSize, strategy: 'weighted' });
+    for (const [min, max] of [[1, 4], [2, 5]] as const) expect((await run(min, max).expect(409)).body.error.code).toBe('CONSTRAINT_MISMATCH');
+    await run(3, 2).expect(400);
+    const proposal = (await run(2, 2).expect(201)).body;
+    expect(proposal.constraints).toMatchObject({ min: 2, max: 2 });
+    expect(proposal.teams.map((t: { members: string[] }) => t.members.length)).toEqual([2, 2]);
+    await request(app).post('/api/events/' + eventId + '/proposals/' + proposal.id + '/apply').set('Authorization', auth(owner)).expect(200);
+  });
+
   it('rejects stale proposals and reports opted-out/incomplete profiles', async () => {
     const owner = await account('organizer'), eventId = await event(owner);
     const a = await participant(eventId); await participant(eventId);
